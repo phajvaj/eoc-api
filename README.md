@@ -293,6 +293,29 @@ bun run src/index.ts
 * API ทั้งหมดอยู่ใต้ `/api/v1`
 * Swagger/OpenAPI: `/api/v1/docs`
 
+### เตรียมฐานข้อมูล Postgres
+
+1) ตั้งค่า `.env`
+
+```
+DATABASE_URL=postgresql://user:password@localhost:5432/eoc_db
+JWT_SECRET=your_jwt_secret_key
+```
+
+ถ้าต้องการกำหนด schema: เพิ่ม `?options=--search_path%3dmyschema` ต่อท้าย URL
+
+2) สร้างตารางทั้งหมด (ใช้ psql)
+
+```bash
+psql "$DATABASE_URL" -f sql/init.sql
+```
+
+3) (ทางเลือก) seed rule engine
+
+```bash
+bun run seed:rules
+```
+
 3. (ถ้ามีฐานข้อมูล Postgres) seed rule engine
 
 ```bash
