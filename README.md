@@ -316,6 +316,14 @@ psql "$DATABASE_URL" -f sql/init.sql
 bun run seed:rules
 ```
 
+4) (ถ้าจะใช้ DB สำหรับ auth) seed ผู้ใช้ admin ลง Postgres
+
+```bash
+bun run seed:users
+```
+
+ค่าดีฟอลต์: username `admin`, password `admin123` (role SUPER_ADMIN, level ZONE)
+
 3. (ถ้ามีฐานข้อมูล Postgres) seed rule engine
 
 ```bash

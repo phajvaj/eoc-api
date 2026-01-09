@@ -4,7 +4,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "bun run --watch src/index.ts",
-    "seed:rules": "bun run src/db/seeds/seed-rules.ts"
+    "seed:rules": "bun run src/db/seeds/seed-rules.ts",
+    "seed:users": "bun run src/db/seeds/seed-users.ts"
   },
   "dependencies": {
     "@elysiajs/jwt": "^1.4.0",
@@ -15,7 +16,8 @@
     "pg": "^8.16.3"
   },
   "devDependencies": {
-    "bun-types": "latest"
+    "bun-types": "latest",
+    "@types/pg": "^8.11.6"
   },
   "module": "src/index.js"
 }
