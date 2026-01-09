@@ -12,7 +12,7 @@
     "drizzle-orm": "^0.45.1",
     "drizzle-typebox": "^0.3.3",
     "elysia": "latest",
-    "pg": "^8.11.5"
+    "pg": "^8.16.3"
   },
   "devDependencies": {
     "bun-types": "latest"
