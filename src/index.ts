@@ -13,7 +13,8 @@ import { now } from "./domain";
 
 const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-change-me";
 
-const app = new Elysia({ prefix: "/api/v1" })
+// API app with prefix /api/v1
+const api = new Elysia({ prefix: "/api/v1" })
   .use(
     jwt({
       name: "jwt",
@@ -27,7 +28,8 @@ const app = new Elysia({ prefix: "/api/v1" })
         info: {
           title: "EOC API",
           version: "1.0.0",
-          description: "EOC / ICS logic – in-memory demo",
+          description:
+            "EOC / ICS logic demo with JWT auth (Bearer), in-memory data store, and rule-friendly endpoints for incident, command, task, report, medical ops. Login via /api/v1/auth/login to get a token; all protected routes require Authorization: Bearer <token>.",
         },
       },
       path: "/docs",
@@ -41,7 +43,25 @@ const app = new Elysia({ prefix: "/api/v1" })
   .use(fieldActivationRoutes)
   .use(reportRoutes)
   .use(medicalRoutes)
-  .use(aarRoutes)
+  .use(aarRoutes);
+
+// Root app exposing landing info without prefix
+const app = new Elysia()
+  .get("/", () => ({
+    name: "EOC API",
+    description:
+      "Incident Command System demo with JWT auth. Use /api/v1/auth/login to obtain a token and hit protected resources.",
+    docs: {
+      openapi: "/api/v1/docs",
+      health: "/api/v1/health",
+      auth: "/api/v1/auth/login",
+    },
+    auth: {
+      type: "Bearer JWT",
+      header: "Authorization: Bearer <token>",
+    },
+  }))
+  .use(api)
   .listen(3000);
 
 console.log(

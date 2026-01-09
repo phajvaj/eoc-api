@@ -287,6 +287,12 @@ bun install
 bun run src/index.ts
 ```
 
+หลังรันเสร็จ:
+
+* หน้า landing `/` ให้ลิงก์สำคัญและบอกวิธี auth
+* API ทั้งหมดอยู่ใต้ `/api/v1`
+* Swagger/OpenAPI: `/api/v1/docs`
+
 3. (ถ้ามีฐานข้อมูล Postgres) seed rule engine
 
 ```bash
