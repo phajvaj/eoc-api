@@ -272,4 +272,63 @@ visible_to_levels = [
 * 🗄 Drizzle Schema จริงครบทุก table
 * 🖥 UI Flow สำหรับ Command vs Activation vs Report
 
+---
+
+# 9️⃣ UI Flow (Command vs Activation vs Report)
+
+```mermaid
+flowchart TD
+  L[Login / JWT]
+  I[สร้าง Incident]
+  C[ออก Command
+scope_min/max]
+  A[Activate Field
+(RPHST/OSM)]
+  T[สร้าง Task
+ตาม scope และ activation]
+  R[ส่ง Report
+visible chain]
+
+  L --> I
+  I --> C
+  C -->|ถ้าต้องลง Field| A
+  C -->|ไม่ต้องลง Field| T
+  A --> T
+  T --> R
+  I --> R
+```
+
+หลักการนำทาง (หน้า/ปุ่ม):
+
+1) Dashboard Incident
+  - ปุ่ม "Create Incident" → form: title, type, province, scope_min/max
+  - รายการ Incident พร้อมสถานะ Activated ถึงระดับไหน
+
+2) Command Console (ต่อ Incident)
+  - ปุ่ม "Issue Command" → objective, scope_min, scope_max
+  - ถ้า scope_min ≤ RPHST/OSM ให้แสดงปุ่ม "Activate Field" แยก
+
+3) Field Activation
+  - ปุ่ม "Activate RPHST" / "Activate OSM" → reason (optional)
+  - แสดงสถานะ Active/Inactive per level
+
+4) Tasking
+  - ปุ่ม "Create Task" (ต่อ Command) → assigned_level, unit, description
+  - Validate scope_min/max และ field activation (ถ้าเป็น RPHST/OSM)
+
+5) Reporting
+  - ปุ่ม "New Report" (ต่อ Incident) → data payload
+  - ระดับผู้ใช้กำหนด visible_to_levels อัตโนมัติ (self + parents + ZONE)
+
+6) Monitoring
+  - แผงสรุป: Active levels, Commands, Tasks by level, Field activation, Reports feed
+
+แนบข้อกำหนดกับ API:
+- Login → `POST /api/v1/auth/login`
+- Incident → `POST /api/v1/incidents`
+- Command → `POST /api/v1/commands`
+- Field Activation → `POST /api/v1/field-activations` / `.../deactivate`
+- Task → `POST /api/v1/tasks`
+- Report → `POST /api/v1/reports`
+
 บอกได้เลยครับ อันนี้คุณกำลังออกแบบ EOC System ระดับประเทศแล้ว 👍

@@ -1,6 +1,7 @@
 import { Elysia } from "elysia";
 import { openapi } from "@elysiajs/openapi";
 import { jwt } from "@elysiajs/jwt";
+import { cors } from "@elysiajs/cors";
 import { aarRoutes } from "./routes/aar";
 import { authRoutes } from "./routes/auth";
 import { commandRoutes } from "./routes/commands";
@@ -15,6 +16,18 @@ const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-change-me";
 
 // API app with prefix /api/v1
 const api = new Elysia({ prefix: "/api/v1" })
+  .use(
+    cors({
+      origin: [
+        "http://localhost:3080",
+        "http://127.0.0.1:3080",
+        "http://172.16.1.187:3080",
+      ],
+      methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+      allowedHeaders: ["Content-Type", "Authorization"],
+      credentials: true,
+    })
+  )
   .use(
     jwt({
       name: "jwt",

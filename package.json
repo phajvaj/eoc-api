@@ -8,6 +8,7 @@
     "seed:users": "bun run src/db/seeds/seed-users.ts"
   },
   "dependencies": {
+    "@elysiajs/cors": "^1.4.1",
     "@elysiajs/jwt": "^1.4.0",
     "@elysiajs/openapi": "^1.4.13",
     "drizzle-orm": "^0.45.1",
